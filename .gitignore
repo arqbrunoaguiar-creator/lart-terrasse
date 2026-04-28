@@ -1,0 +1,8 @@
+# Video grande demais para GitHub (>100MB)
+Render/VIDEO RENDERIZADO.mp4
+
+# Arquivos do sistema
+.claude/
+Thumbs.db
+.DS_Store
+*.tmp

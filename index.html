@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'ART · Terrasse · Vivre Ici</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS — AZUL ESCURO · BRANCO · VERDE TÊNIS ── */
+    :root {
+      --navy:        #0b1d35;   /* azul court profundo */
+      --navy-mid:    #142d50;   /* navy médio */
+      --navy-light:  #1e3d6a;   /* navy claro */
+      --bg:          #f6f5f1;   /* branco quente — seções claras */
+      --bg-alt:      #eceae2;   /* creme alternado */
+      --bg-dark:     #0b1d35;   /* navy — galerias */
+      --ink:         #0b1d35;   /* tinta principal (navy) */
+      --ink-dim:     #6a7d95;   /* cinza-azul médio */
+      --white:       #f8f8f6;   /* branco limpo */
+      --green:       #1b6b3a;   /* Wimbledon verde escuro */
+      --green-mid:   #2e8a50;   /* verde médio */
+      --green-bright:#4eb830;   /* verde grama brilhante */
+      --gold:        #c9a055;   /* L'ART gold (mantido para branding) */
+      --gold-lt:     #ddb96a;
+      --gold-dim:    #856a2e;
+      --tennis:      #4eb830;   /* verde tênis (eyebrows, chips) */
+      --rule:        #dcdad2;
+
+      /* Glass tokens */
+      --glass-hero:  rgba(11,29,53,0.28);   /* navy glass sobre imagem */
+      --glass-nav:   rgba(246,245,241,0.84); /* frosted branco para nav */
+      --glass-card:  rgba(255,255,255,0.60);
+      --glass-dark:  rgba(11,29,53,0.58);
+      --glass-score: rgba(11,29,53,0.38);   /* navy glass nos chips */
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN ────────────────────────────────────── */
+    .grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ── NAV — Apple-glass ─────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 56px;
+      transition: padding .5s ease, background .5s ease, backdrop-filter .5s ease,
+                  border-color .5s ease, box-shadow .5s ease;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      padding: 16px 56px;
+      background: var(--glass-nav);
+      backdrop-filter: blur(28px) saturate(1.8);
+      -webkit-backdrop-filter: blur(28px) saturate(1.8);
+      border-color: rgba(201,160,85,0.18);
+      box-shadow: 0 1px 32px rgba(30,27,21,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.45em;
+      color: var(--gold); text-decoration: none; user-select: none;
+    }
+    .nav-logo em { font-style: normal; color: rgba(201,160,85,0.5); }
+
+    .nav-links { display: flex; gap: 40px; list-style: none; align-items: center; }
+    /* Nav não-scrollado fica sobre hero dark → texto branco */
+    nav:not(.scrolled) .nav-links a { color: rgba(255,255,255,0.52); }
+    nav:not(.scrolled) .nav-links a:hover,
+    nav:not(.scrolled) .nav-links a.active { color: var(--gold); }
+
+    .nav-links a {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.35em;
+      color: var(--ink-dim); text-decoration: none; text-transform: uppercase;
+      transition: color .3s; position: relative; padding-bottom: 5px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform .3s;
+      transform-origin: left;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #hero {
+      height: 100vh; min-height: 700px; position: relative;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      position: absolute; inset: 0;
+      background:
+        url('Render/Garden/freepik__gere-a-mesma-imagem-adicione-denisvillnueve-lendo-__75454.png')
+        center/cover no-repeat;
+      transform: scale(1.05);
+      will-change: transform;
+      /* Cinematic warm grade */
+      filter: brightness(0.72) saturate(0.78) sepia(0.08);
+    }
+
+    /* Veil com tint navy — court azul profundo */
+    .hero-veil {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(11,29,53,0.28) 0%,
+          rgba(11,29,53,0.12) 35%,
+          rgba(11,29,53,0.42) 72%,
+          rgba(11,29,53,0.78) 100%
+        );
+    }
+
+    /* ── LOGO GLASS CARD ──────────────────────────── */
+    .hero-glass {
+      position: relative; z-index: 2;
+      background: var(--glass-hero);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 2px;
+      padding: 64px 80px 56px;
+      text-align: center;
+      box-shadow:
+        0 8px 60px rgba(0,0,0,0.18),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+
+      /* Card entrance */
+      animation: glassIn 1.0s cubic-bezier(0.22,1,0.36,1) 0.3s both;
+    }
+
+    @keyframes glassIn {
+      from { opacity: 0; transform: scale(0.96) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ── LOGO IMAGE — mix-blend-mode removes black bg ── */
+    .hero-content {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+    }
+
+    .logo-img {
+      width: 480px; max-width: 82vw;
+      display: block;
+      /* SVG filter abaixo torna pixels pretos 100% transparentes */
+      filter: url('#lart-rm-black');
+      animation: logoReveal 1.4s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+    }
+    @keyframes logoReveal {
+      from { opacity: 0; transform: scale(0.92) translateY(-8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Thin gold rule — draws from center */
+    .logo-hr-wrap {
+      height: 1px; background: var(--gold); opacity: 0.55;
+      margin: 0 auto; width: 0;
+      animation: drawRule 0.7s ease-out 1.6s forwards;
+    }
+    @keyframes drawRule { to { width: 110px; } }
+
+    /* TERRASSE + location */
+    .logo-terrasse {
+      font-size: 10px; font-weight: 300; letter-spacing: 0.75em;
+      color: var(--gold); text-transform: uppercase;
+      margin-top: 14px;
+      opacity: 0; animation: riseIn 0.8s ease 2.0s forwards;
+    }
+    .logo-location {
+      font-size: 9px; font-weight: 200; letter-spacing: 0.4em;
+      color: rgba(255,255,255,0.4); text-transform: uppercase; margin-top: 8px;
+      opacity: 0; animation: riseIn 0.8s ease 2.4s forwards;
+    }
+
+    /* Glass pill for slogan */
+    .logo-slogan-wrap {
+      margin-top: 28px;
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 2px;
+      padding: 20px 40px;
+      opacity: 0; animation: riseIn 1.0s ease 3.0s forwards;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.15),
+                  inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .logo-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 18px; font-weight: 300;
+      color: rgba(255,255,255,0.7); line-height: 1.8;
+    }
+    .logo-slogan em { color: var(--gold); font-style: normal; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll cue */
+    .hero-scroll {
+      position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0; animation: riseIn 1s ease 4.0s forwards;
+    }
+    .hero-scroll span {
+      font-size: 8px; letter-spacing: 0.5em; color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 44px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: 0.45;
+      animation: scrollPulse 2.4s ease-in-out 4.5s infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { transform: translateY(0); opacity: 0.45; }
+      50%      { transform: translateY(10px); opacity: 0.2; }
+    }
+
+    /* ── VIDEO INTRO (após hero) ──────────────────── */
+    #video-intro {
+      background: #0d0b08;
+      padding: 0;
+      position: relative;
+    }
+    .vi-eyebrow {
+      text-align: center;
+      padding: 72px 0 40px;
+    }
+    .vi-eyebrow span {
+      font-size: 8px; font-weight: 300; letter-spacing: 0.6em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .vi-embed {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 0 56px;
+    }
+    .vi-embed iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+
+    /* Thumbnail player — fallback quando embed está bloqueado */
+    .yt-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+      background: #000;
+    }
+    .yt-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform .8s cubic-bezier(0.25,0.46,0.45,0.94),
+                  filter .5s ease;
+      filter: brightness(0.75) saturate(0.8);
+    }
+    .yt-thumb:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.6) saturate(0.7);
+    }
+    /* Vignette */
+    .yt-thumb::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: radial-gradient(ellipse at center,
+        transparent 30%, rgba(8,6,4,0.55) 100%);
+    }
+    /* Play button — glass circle */
+    .yt-play {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+    }
+    .yt-play-btn {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s, transform .3s, box-shadow .3s;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.3),
+                  inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .yt-thumb:hover .yt-play-btn {
+      background: rgba(201,160,85,0.22);
+      border-color: rgba(201,160,85,0.5);
+      transform: scale(1.08);
+      box-shadow: 0 8px 48px rgba(201,160,85,0.2),
+                  inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    /* Triangle play icon */
+    .yt-play-btn svg { margin-left: 5px; }
+    .yt-play-label {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.5em;
+      color: rgba(255,255,255,0.5); text-transform: uppercase;
+      transition: color .3s;
+    }
+    .yt-thumb:hover .yt-play-label { color: var(--gold); }
+
+    .vi-quote {
+      text-align: center;
+      padding: 0 56px 72px;
+    }
+    .vi-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 20px; font-weight: 300;
+      color: rgba(240,234,218,0.45); line-height: 1.8;
+    }
+    .vi-quote em { color: var(--gold); font-style: normal; }
+
+    /* ── SECTION SHARED ──────────────────────────── */
+    .light-section { background: var(--bg); }
+    .alt-section   { background: var(--bg-alt); }
+    .dark-section  { background: var(--bg-dark); }
+
+    .section-pad { padding: 130px 0; }
+
+    .section-hd {
+      text-align: center; padding: 0 56px; margin-bottom: 72px;
+    }
+    .eyebrow {
+      font-size: 8px; font-weight: 300; letter-spacing: 0.6em;
+      color: var(--tennis); text-transform: uppercase; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--gold-dim); opacity: 0.25;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 54px; font-weight: 300; letter-spacing: 0.08em;
+      line-height: 1.1;
+    }
+    .light-section .section-title,
+    .alt-section .section-title  { color: var(--ink); }
+    .dark-section .section-title { color: #f5f0e5; }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .s-rule { width: 48px; height: 1px; background: var(--gold); opacity: 0.45; margin: 18px auto; }
+    .section-desc {
+      font-size: 12px; font-weight: 200; letter-spacing: 0.1em; line-height: 2.1;
+      max-width: 460px; margin: 0 auto;
+    }
+    .light-section .section-desc,
+    .alt-section .section-desc  { color: var(--ink-dim); }
+    .dark-section .section-desc { color: rgba(240,234,218,0.55); }
+
+    /* ── SCORE DIVIDER — glass chip ──────────────── */
+    .score-div {
+      position: relative; overflow: hidden;
+      display: flex; justify-content: center; align-items: center;
+      padding: 70px 0;
+    }
+    /* Blurred image bg behind glass chips */
+    .score-div::before {
+      content: ''; position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      filter: blur(18px) brightness(0.5) saturate(0.7);
+      transform: scale(1.1);
+    }
+    .score-div.sd-garden::before {
+      background-image: url('Render/Garden/freepik__cinematic-219-golden-hour-late-afternoon-light-sha__75472.png');
+    }
+    .score-div.sd-social::before {
+      background-image: url('Render/social/freepik__3d-a-rooftop-terrace-with-lounge-chairs-tables-and__75468.jpg');
+    }
+    .score-div.sd-intimo::before {
+      background-image: url('Render/intimo/freepik__fotografia-editorial-fotorrealista-de-uma-sute-mas__75491.jpg');
+    }
+    .score-div.sd-video::before {
+      background-image: url('Render/Garden/freepik__faa-a-mesma-cena-so-que-com-mesa-posta-pronta-__75477.png');
+    }
+
+    /* Horizontal gold line */
+    .score-div-line {
+      position: absolute; top: 50%; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,160,85,0.4), transparent);
+      transform: translateY(-50%);
+    }
+
+    .score-chip {
+      position: relative; z-index: 2;
+      background: var(--glass-score);
+      backdrop-filter: blur(24px) saturate(1.5);
+      -webkit-backdrop-filter: blur(24px) saturate(1.5);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 2px;
+      padding: 20px 52px 18px;
+      text-align: center;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.22),
+                  inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+    .chip-label {
+      font-size: 7px; letter-spacing: 0.55em; color: var(--gold-lt);
+      text-transform: uppercase; display: block; margin-bottom: 4px;
+    }
+    .chip-point {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px; font-weight: 300; color: #fff; line-height: 1;
+    }
+    .chip-sub {
+      font-size: 7px; letter-spacing: 0.45em; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; display: block; margin-top: 4px;
+    }
+
+    /* ── CONCEITO ─────────────────────────────────── */
+    #conceito { background: var(--bg); padding: 130px 0 120px; }
+
+    .conceito-inner { max-width: 960px; margin: 0 auto; padding: 0 56px; }
+
+    .conceito-intro {
+      font-size: 8px; font-weight: 300; letter-spacing: 0.6em;
+      color: var(--tennis); text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex; align-items: center; gap: 18px;
+    }
+    .conceito-intro::before, .conceito-intro::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--gold-dim); opacity: 0.2;
+    }
+
+    .conceito-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px; font-weight: 300; font-style: italic;
+      color: var(--ink); line-height: 1.6; text-align: center;
+      margin-bottom: 16px;
+    }
+    .conceito-quote .g { color: var(--gold); }
+
+    .conceito-sub {
+      font-size: 12px; font-weight: 200; letter-spacing: 0.1em; line-height: 2.1;
+      color: var(--ink-dim); text-align: center; max-width: 540px;
+      margin: 0 auto 72px;
+    }
+
+    .conceito-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    }
+
+    /* Apple glass cards on light background */
+    .c-cell {
+      padding: 40px 44px;
+      background: var(--glass-card);
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      border: 1px solid rgba(255,255,255,0.7);
+      margin: -1px 0 0 -1px;
+      border-radius: 0;
+      transition: background .4s ease, box-shadow .4s ease;
+      box-shadow: 0 2px 16px rgba(30,27,21,0.04);
+    }
+    .c-cell:hover {
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 4px 32px rgba(30,27,21,0.08);
+    }
+
+    .c-score {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px; font-weight: 300;
+      color: rgba(201,160,85,0.15); line-height: 1; margin-bottom: 12px;
+    }
+    .c-label {
+      font-size: 7px; letter-spacing: 0.55em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .c-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-style: italic; font-weight: 300;
+      color: var(--ink-dim); line-height: 1.9;
+    }
+
+    /* Court lines */
+    .court-wrap {
+      width: 100%; display: flex; justify-content: center;
+      margin-top: 72px; opacity: 0.5;
+    }
+
+    /* ── GALLERY SHARED ───────────────────────────── */
+    .gi {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gi img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: brightness(0.88) saturate(0.85);
+      transition: transform .9s cubic-bezier(0.25,0.46,0.45,0.94),
+                  filter .5s ease;
+      will-change: transform;
+    }
+    .gi:hover img {
+      transform: scale(1.06);
+      filter: brightness(1.0) saturate(1.0);
+    }
+
+    /* Glass caption on hover */
+    .gi-cap {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end;
+      padding: 24px 20px;
+      background: linear-gradient(transparent 55%, rgba(20,18,12,0.65) 100%);
+      opacity: 0; transition: opacity .4s;
+    }
+    .gi:hover .gi-cap { opacity: 1; }
+    .gi-cap span {
+      font-size: 8px; letter-spacing: 0.4em; color: rgba(248,244,236,0.75);
+      text-transform: uppercase;
+    }
+
+    /* ── GALLERY GARDEN ───────────────────────────── */
+    #garden { background: var(--bg-dark); padding: 130px 0; }
+
+    .gal-garden {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 320px;
+      gap: 3px;
+    }
+    .gal-garden .gi-hero { grid-column: span 2; grid-row: span 2; }
+    .gal-garden .gi-wide { grid-column: span 2; }
+
+    /* ── GALLERY SOCIAL ───────────────────────────── */
+    #social { background: var(--bg-dark); padding: 130px 0; }
+
+    .gal-social {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 260px;
+      gap: 3px;
+    }
+    .gal-social .gi-hero { grid-column: span 2; grid-row: span 2; }
+    .gal-social .gi-tall { grid-row: span 2; }
+    .gal-social .gi-wide { grid-column: span 2; }
+
+    /* ── GALLERY ÍNTIMO ───────────────────────────── */
+    #intimo { background: var(--bg-dark); padding: 130px 0; }
+
+    .gal-intimo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 300px;
+      gap: 3px;
+    }
+    .gal-intimo .gi-editorial { grid-column: span 3; height: 480px; }
+    .gal-intimo .gi-wide      { grid-column: span 2; }
+
+    /* ── LIGHTBOX ─────────────────────────────────── */
+    #lb {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(20,18,12,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .35s;
+    }
+    #lb.open { opacity: 1; pointer-events: all; }
+    #lb-img {
+      max-width: 92vw; max-height: 88vh; object-fit: contain;
+      display: block; transition: opacity .18s;
+    }
+    #lb-close {
+      position: absolute; top: 32px; right: 48px;
+      font-size: 9px; letter-spacing: 0.35em; color: rgba(240,234,218,0.5);
+      cursor: pointer; background: none; border: none;
+      text-transform: uppercase; transition: color .3s;
+    }
+    #lb-close:hover { color: var(--gold); }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 24px 20px;
+      font-size: 9px; letter-spacing: 0.3em;
+      color: rgba(240,234,218,0.4); transition: color .3s; text-transform: uppercase;
+    }
+    .lb-nav:hover { color: var(--gold); }
+    #lb-prev { left: 16px; }
+    #lb-next { right: 16px; }
+    #lb-count {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; letter-spacing: 0.3em;
+      color: rgba(240,234,218,0.3);
+    }
+
+    /* ── VIDEO ────────────────────────────────────── */
+    #video-sec { background: var(--bg-alt); padding: 130px 0; }
+    #video-sec .section-title { color: var(--ink); }
+    #video-sec .section-desc  { color: var(--ink-dim); }
+    #video-sec .eyebrow { color: var(--tennis); }
+
+    .video-wrap { max-width: 1080px; margin: 64px auto 0; padding: 0 56px; }
+
+    /* Glass frame around video */
+    .video-frame {
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 4px;
+      padding: 8px;
+      box-shadow: 0 8px 48px rgba(30,27,21,0.1),
+                  inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .video-player {
+      width: 100%; aspect-ratio: 21/9; display: block;
+      background: var(--ink); border-radius: 2px;
+    }
+    .video-yt {
+      width: 100%; aspect-ratio: 16/9; border: none; display: block;
+      border-radius: 2px;
+    }
+    .video-note {
+      font-size: 11px; font-weight: 200; letter-spacing: 0.15em;
+      color: var(--ink-dim); opacity: 0.45; margin-top: 20px;
+      font-style: italic; text-align: center;
+    }
+
+    /* ── FOOTER — navy escuro ─────────────────────── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 100px 56px 60px; text-align: center;
+    }
+
+    .ft-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 50px; font-weight: 300; letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.9);
+    }
+    .ft-logo .apos { color: var(--gold); }
+    .ft-sub {
+      font-size: 9px; font-weight: 300; letter-spacing: 0.65em;
+      color: var(--gold); text-transform: uppercase; margin-top: 6px; margin-bottom: 28px;
+    }
+    .ft-hr {
+      width: 48px; height: 1px; background: var(--gold);
+      opacity: 0.35; margin: 0 auto 28px;
+    }
+    .ft-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 18px; font-weight: 300;
+      color: rgba(255,255,255,0.38); margin-bottom: 52px; line-height: 1.9;
+    }
+    .ft-court { margin: 0 auto 56px; display: block; opacity: 0.18; }
+    .ft-meta  {
+      font-size: 9px; letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.28); text-transform: uppercase;
+    }
+    .ft-match {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 0.35em;
+      color: var(--tennis); opacity: 0.6;
+      margin-top: 40px; text-transform: uppercase;
+    }
+
+    /* BAI logo — destaque no topo do footer */
+    .ft-bai-main {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 16px; margin-bottom: 64px;
+    }
+    .ft-bai-label {
+      font-size: 7px; letter-spacing: 0.55em;
+      color: rgba(255,255,255,0.22); text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .bai-mark {
+      color: rgba(255,255,255,0.72);
+    }
+    .bai-mark-lg { width: 96px; height: 83px; }
+    .bai-mark-sm { width: 52px; height: 45px; }
+    .bai-wordmark {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .bai-name {
+      font-family: 'Montserrat', sans-serif; font-weight: 200;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.65); text-transform: uppercase;
+    }
+    .bai-name-lg { font-size: 19px; }
+    .bai-name-sm { font-size: 13px; }
+    .bai-type {
+      font-size: 8px; letter-spacing: 0.55em;
+      color: rgba(255,255,255,0.28); text-transform: uppercase;
+    }
+
+    /* Collab bar — L'ART + BAI lado a lado */
+    .ft-collab {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .ft-collab-lart {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 0 44px;
+    }
+    .ft-collab-lart .lart-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; letter-spacing: 0.45em;
+      color: rgba(255,255,255,0.82);
+    }
+    .ft-collab-lart .lart-text .apos { color: var(--gold); }
+    .ft-collab-lart .lart-sub {
+      font-size: 8px; letter-spacing: 0.55em;
+      color: var(--gold); opacity: 0.65; text-transform: uppercase;
+    }
+    .ft-collab-sep {
+      width: 1px; height: 52px;
+      background: rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .ft-collab-bai {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 0 44px;
+    }
+
+    /* Tennis racket icon (hero) */
+    .racket-icon {
+      width: 18px; height: 28px;
+      color: var(--gold); opacity: 0.7;
+      display: inline-block; vertical-align: middle;
+      margin-left: 10px; margin-bottom: 2px;
+    }
+
+    /* ── SCROLL FADE-IN ───────────────────────────── */
+    .fi {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+    .fi.vis { opacity: 1; transform: none; }
+    .fi-d1 { transition-delay: .1s; }
+    .fi-d2 { transition-delay: .22s; }
+    .fi-d3 { transition-delay: .36s; }
+    .fi-d4 { transition-delay: .5s; }
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 900px) {
+      nav, nav.scrolled { padding: 18px 28px; }
+      .nav-links { gap: 20px; }
+      .logo-lart { font-size: 54px; }
+      .hero-glass { padding: 48px 48px 40px; }
+      .conceito-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 38px; }
+      .conceito-quote { font-size: 26px; }
+      .gal-garden, .gal-intimo {
+        grid-template-columns: 1fr 1fr; grid-auto-rows: 220px;
+      }
+      .gal-garden .gi-hero,
+      .gal-garden .gi-wide { grid-column: span 2; }
+      .gal-social {
+        grid-template-columns: 1fr 1fr; grid-auto-rows: 220px;
+      }
+      .gal-social .gi-hero,
+      .gal-social .gi-wide { grid-column: span 2; }
+      .gal-intimo .gi-editorial { height: 300px; grid-column: span 2; }
+      .gal-intimo .gi-wide      { grid-column: span 2; }
+    }
+    @media (max-width: 560px) {
+      .nav-links { display: none; }
+      .logo-lart { font-size: 42px; }
+      .hero-glass { padding: 40px 32px; }
+      .gal-garden, .gal-social, .gal-intimo {
+        grid-template-columns: 1fr; grid-auto-rows: 260px;
+      }
+      .gal-garden .gi-hero, .gal-garden .gi-wide,
+      .gal-social .gi-hero, .gal-social .gi-wide, .gal-social .gi-tall,
+      .gal-intimo .gi-editorial, .gal-intimo .gi-wide {
+        grid-column: span 1; grid-row: span 1; height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SVG filter: pixels pretos → alpha 0 (fundo removido sem Photoshop) -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="lart-rm-black" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <!--
+        Matriz 4×5:
+        R_new = R   G_new = G   B_new = B
+        A_new = R + G + B + A - 1
+        → preto puro (0,0,0): A=0+0+0+1-1=0  → transparente
+        → branco / cores vivas:  A≥1 → opaco
+        → cinzas escuros: A proporcional à luminosidade (fade suave nas bordas)
+      -->
+      <feColorMatrix type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                1 1 1 1 -1"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ─── NAV ─────────────────────────────────────── -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">L<em>'</em>ART · TERRASSE</a>
+  <ul class="nav-links">
+    <li><a href="#conceito"  data-section="conceito">LOVE — CONCEITO</a></li>
+    <li><a href="#garden"    data-section="garden">15 — GARDEN</a></li>
+    <li><a href="#social"    data-section="social">30 — SOCIAL</a></li>
+    <li><a href="#intimo"    data-section="intimo">40 — ÍNTIMO</a></li>
+    <li><a href="#intimo" data-section="intimo">MATCH — ÍNTIMO</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-img" id="hero-parallax"></div>
+  <div class="hero-veil"></div>
+
+  <div class="hero-content">
+    <!-- Logo real — mix-blend-mode: screen dissolve o fundo preto -->
+    <img class="logo-img"
+         src="Render/logos.png"
+         alt="L'ART · Design Incorporadora">
+
+    <!-- Linha dourada anima do centro -->
+    <div class="logo-hr-wrap"></div>
+
+    <div class="logo-terrasse">Terrasse
+      <!-- Raquete minimalista ao lado -->
+      <svg class="racket-icon" viewBox="0 0 22 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Head oval -->
+        <ellipse cx="11" cy="11" rx="9" ry="10" stroke="currentColor" stroke-width="1.4"/>
+        <!-- Strings vertical -->
+        <line x1="7"  y1="2"  x2="7"  y2="20" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <line x1="11" y1="1"  x2="11" y2="21" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <line x1="15" y1="2"  x2="15" y2="20" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <!-- Strings horizontal -->
+        <line x1="3"  y1="8"  x2="19" y2="8"  stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <line x1="2"  y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <line x1="3"  y1="14" x2="19" y2="14" stroke="currentColor" stroke-width="0.55" opacity="0.55"/>
+        <!-- Throat -->
+        <path d="M 8,20 L 10,25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M 14,20 L 12,25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <!-- Handle -->
+        <line x1="11" y1="25" x2="11" y2="33" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-location">Torres · RS · 2026</div>
+
+    <!-- Glass pill para o slogan -->
+    <div class="logo-slogan-wrap">
+      <p class="logo-slogan">
+        Para quem correu o mundo<br>
+        e finalmente chegou em <em>casa.</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Descobrir</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── VIDEO INTRO — YouTube (logo após o hero) ─── -->
+<section id="video-intro">
+  <div class="vi-eyebrow fi">
+    <span>L'ART · Terrasse · Vivre Ici · Torres, RS · 2026</span>
+  </div>
+  <div class="vi-embed fi fi-d1">
+    <a class="yt-thumb"
+       href="https://www.youtube.com/watch?v=aJMCvyl0jpU"
+       target="_blank"
+       rel="noopener"
+       aria-label="Assistir L'ART Terrasse · Vivre Ici no YouTube">
+
+      <!-- Thumbnail HD do YouTube -->
+      <img src="https://img.youtube.com/vi/aJMCvyl0jpU/maxresdefault.jpg"
+           alt="L'ART Terrasse · Vivre Ici"
+           onerror="this.src='https://img.youtube.com/vi/aJMCvyl0jpU/hqdefault.jpg'">
+
+      <div class="yt-play">
+        <div class="yt-play-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <polygon points="6,3 21,12 6,21" fill="rgba(255,255,255,0.9)"/>
+          </svg>
+        </div>
+        <span class="yt-play-label">Assistir no YouTube</span>
+      </div>
+    </a>
+  </div>
+  <div class="vi-quote fi fi-d2">
+    <p>"Corri o mundo inteiro. Mas o melhor lugar que eu já cheguei…<br><em>foi aqui.</em>"</p>
+  </div>
+</section>
+
+<!-- ─── SCORE DIVIDER: LOVE ──────────────────────── -->
+<div class="score-div sd-garden fi">
+  <div class="score-div-line"></div>
+  <div class="score-chip">
+    <span class="chip-label">Set 01</span>
+    <span class="chip-point">LOVE</span>
+    <span class="chip-sub">O Conceito</span>
+  </div>
+</div>
+
+<!-- ─── CONCEITO ─────────────────────────────────── -->
+<section id="conceito">
+  <div class="conceito-inner">
+
+    <div class="conceito-intro fi">L'ART · Terrasse · Torres, RS · 2026</div>
+
+    <h2 class="conceito-quote fi fi-d1">
+      "Larguei a raquete.<br>
+      E percebi que o que eu mais queria<br>
+      era um <span class="g">lugar de verdade.</span>"
+    </h2>
+
+    <p class="conceito-sub fi fi-d2">
+      Um apartamento que nasce de uma história. De alguém que correu o mundo,
+      venceu quadras, perdeu pontos e, ao final, descobriu que o maior troféu
+      é ter um lugar para chamar de lar.
+    </p>
+
+    <div class="conceito-grid">
+      <div class="c-cell fi fi-d1">
+        <div class="c-score">15</div>
+        <div class="c-label">O Personagem · Jean-Pierre Durand</div>
+        <p class="c-text">
+          "Venci em Roland Garros.<br>Perdi em Wimbledon no quinto set.<br>
+          Faltavam dois pontos."
+        </p>
+      </div>
+      <div class="c-cell fi fi-d2">
+        <div class="c-score">30</div>
+        <div class="c-label">O Sacrifício · O Caminho</div>
+        <p class="c-text">
+          "Sacrifiquei aniversários. Natais.<br>O primeiro passo da minha filha —<br>
+          eu estava em Tóquio."
+        </p>
+      </div>
+      <div class="c-cell fi fi-d3">
+        <div class="c-score">40</div>
+        <div class="c-label">A Descoberta · O Lar</div>
+        <p class="c-text">
+          "Pra receber minha filha no domingo.<br>Pra ouvir barulho de criança.<br>
+          Pra tomar café devagar de manhã."
+        </p>
+      </div>
+      <div class="c-cell fi fi-d4">
+        <div class="c-score" style="color:rgba(143,170,40,.18);">●</div>
+        <div class="c-label" style="color:var(--tennis);">Match Point · L'ART Terrasse</div>
+        <p class="c-text">
+          "Corri o mundo inteiro.<br>Mas o melhor lugar que eu já cheguei…<br>
+          <em style="color:var(--gold);">foi aqui.</em>"
+        </p>
+      </div>
+    </div>
+
+    <!-- Tennis court decoration -->
+    <div class="court-wrap fi" aria-hidden="true">
+      <svg width="540" height="44" viewBox="0 0 540 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0"   y1="22" x2="540" y2="22" stroke="#c9a055" stroke-width="0.5"/>
+        <line x1="270" y1="0"  x2="270" y2="44" stroke="#c9a055" stroke-width="0.5"/>
+        <line x1="120" y1="0"  x2="120" y2="44" stroke="#c9a055" stroke-width="0.3" opacity="0.6"/>
+        <line x1="420" y1="0"  x2="420" y2="44" stroke="#c9a055" stroke-width="0.3" opacity="0.6"/>
+        <rect x="120"  y="2"  width="300" height="40" stroke="#c9a055" stroke-width="0.3" opacity="0.5"/>
+        <line x1="0"   y1="2"  x2="540" y2="2"  stroke="#c9a055" stroke-width="0.3" opacity="0.4"/>
+        <line x1="0"   y1="42" x2="540" y2="42" stroke="#c9a055" stroke-width="0.3" opacity="0.4"/>
+        <circle cx="270" cy="22" r="6" stroke="#8faa28" stroke-width="0.8" opacity="0.6"/>
+        <circle cx="270" cy="22" r="2" fill="#8faa28" opacity="0.45"/>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── SCORE: 15 ─────────────────────────────────── -->
+<div class="score-div sd-garden fi">
+  <div class="score-div-line"></div>
+  <div class="score-chip">
+    <span class="chip-label">Set 02</span>
+    <span class="chip-point">15</span>
+    <span class="chip-sub">Garden</span>
+  </div>
+</div>
+
+<!-- ─── GARDEN ───────────────────────────────────── -->
+<section id="garden" class="dark-section">
+  <div class="section-hd fi">
+    <div class="eyebrow">Espaço Exterior · Jardim Terrasse</div>
+    <h2 class="section-title">O <em>Garden</em></h2>
+    <div class="s-rule"></div>
+    <p class="section-desc">
+      Luz dourada de fim de tarde. Pedra natural. Plantas vivas.
+      O jardim onde Jean-Pierre esperaria a família chegar.
+    </p>
+  </div>
+
+  <div class="gal-garden" id="gal-garden">
+    <div class="gi gi-hero" data-gallery="garden" data-idx="0">
+      <img src="Render/Garden/freepik__cinematic-219-golden-hour-late-afternoon-light-sha__75472.png" alt="Golden Hour" loading="lazy">
+      <div class="gi-cap"><span>Golden Hour</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="1">
+      <img src="Render/Garden/freepik__faa-a-mesma-cena-so-que-com-mesa-posta-pronta-__75477.png" alt="Mesa Posta" loading="lazy">
+      <div class="gi-cap"><span>Mesa Posta</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="2">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem-adicione-denisvillnueve-lendo-__75454.png" alt="O Personagem" loading="lazy">
+      <div class="gi-cap"><span>O Personagem</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="3">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem-porm-altere-o-contedo-do-cinem__75452.png" alt="Varanda" loading="lazy">
+      <div class="gi-cap"><span>Varanda</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="4">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem-__75453.png" alt="Luz Natural" loading="lazy">
+      <div class="gi-cap"><span>Luz Natural</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="5">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem-__75455.png" alt="Contemplação" loading="lazy">
+      <div class="gi-cap"><span>Contemplação</span></div>
+    </div>
+    <div class="gi gi-wide" data-gallery="garden" data-idx="6">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem__75456.png" alt="Vista Panorâmica" loading="lazy">
+      <div class="gi-cap"><span>Vista Panorâmica</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="7">
+      <img src="Render/Garden/freepik__gere-a-mesma-imagem-__75501.png" alt="Jardim Vivo" loading="lazy">
+      <div class="gi-cap"><span>Jardim Vivo</span></div>
+    </div>
+    <div class="gi" data-gallery="garden" data-idx="8">
+      <img src="Render/Garden/freepik__renderize-essa-imagem-como-se-fosse-uma-fotografia__75451.png" alt="Editorial" loading="lazy">
+      <div class="gi-cap"><span>Editorial</span></div>
+    </div>
+    <div class="gi gi-wide" data-gallery="garden" data-idx="9">
+      <img src="Render/Garden/freepik__gere-uma-imagem-de-dentro-da-caixnha-sendo-um-test__75478.png" alt="Dentro · Fora" loading="lazy">
+      <div class="gi-cap"><span>Dentro · Fora</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCORE: 30 ─────────────────────────────────── -->
+<div class="score-div sd-social fi">
+  <div class="score-div-line"></div>
+  <div class="score-chip">
+    <span class="chip-label">Set 03</span>
+    <span class="chip-point">30</span>
+    <span class="chip-sub">Social</span>
+  </div>
+</div>
+
+<!-- ─── SOCIAL ───────────────────────────────────── -->
+<section id="social" class="dark-section">
+  <div class="section-hd fi">
+    <div class="eyebrow">Área Social · Terraço · Living</div>
+    <h2 class="section-title">O <em>Social</em></h2>
+    <div class="s-rule"></div>
+    <p class="section-desc">
+      A mesa posta para a família. Velas acesas.
+      O apartamento como palco de memórias que ainda estão por vir.
+    </p>
+  </div>
+
+  <div class="gal-social" id="gal-social">
+    <div class="gi gi-hero" data-gallery="social" data-idx="0">
+      <img src="Render/social/freepik__3d-a-rooftop-terrace-with-lounge-chairs-tables-and__75468.jpg" alt="Rooftop Terrasse" loading="lazy">
+      <div class="gi-cap"><span>Rooftop Terrasse</span></div>
+    </div>
+    <div class="gi gi-tall" data-gallery="social" data-idx="1">
+      <img src="Render/social/freepik__cinematic-219-golden-hour-late-afternoon-light-12321.png" alt="Golden Hour" loading="lazy">
+      <div class="gi-cap"><span>Golden Hour</span></div>
+    </div>
+    <div class="gi gi-tall" data-gallery="social" data-idx="2">
+      <img src="Render/social/freepik__gere-a-mesma-image-m__75461.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="3">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75462.png" alt="Terraço" loading="lazy">
+      <div class="gi-cap"><span>Terraço</span></div>
+    </div>
+    <div class="gi" data-gallery="social" data-idx="4">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75463.png" alt="Lounge" loading="lazy">
+      <div class="gi-cap"><span>Lounge</span></div>
+    </div>
+    <div class="gi" data-gallery="social" data-idx="5">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75466.png" alt="Entardecer" loading="lazy">
+      <div class="gi-cap"><span>Ao Entardecer</span></div>
+    </div>
+    <div class="gi" data-gallery="social" data-idx="6">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75467.png" alt="Estar" loading="lazy">
+    </div>
+    <div class="gi gi-wide" data-gallery="social" data-idx="7">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75469.png" alt="Visão Ampla" loading="lazy">
+      <div class="gi-cap"><span>Visão Ampla</span></div>
+    </div>
+    <div class="gi" data-gallery="social" data-idx="8">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75471.png" alt="Pôr do Sol" loading="lazy">
+      <div class="gi-cap"><span>Pôr do Sol</span></div>
+    </div>
+    <div class="gi" data-gallery="social" data-idx="9">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75479.png" alt="Jardim" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="10">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75480.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="11">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75481.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="12">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75482.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="13">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75483.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi gi-wide" data-gallery="social" data-idx="14">
+      <img src="Render/social/freepik__gere-a-mesma-imagem__75484.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="social" data-idx="15">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-__75496.png" alt="Social" loading="lazy">
+    </div>
+    <div class="gi gi-wide" data-gallery="social" data-idx="16">
+      <img src="Render/social/freepik__gere-a-mesma-imagem-adicione-o-denis-e-a-esposa-in__75465.png" alt="A Família" loading="lazy">
+      <div class="gi-cap"><span>A Família</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCORE: 40 ─────────────────────────────────── -->
+<div class="score-div sd-intimo fi">
+  <div class="score-div-line"></div>
+  <div class="score-chip">
+    <span class="chip-label">Set 04</span>
+    <span class="chip-point">40</span>
+    <span class="chip-sub">Íntimo</span>
+  </div>
+</div>
+
+<!-- ─── ÍNTIMO ───────────────────────────────────── -->
+<section id="intimo" class="dark-section">
+  <div class="section-hd fi">
+    <div class="eyebrow">Zona Íntima · Suíte · Corredor</div>
+    <h2 class="section-title">O <em>Íntimo</em></h2>
+    <div class="s-rule"></div>
+    <p class="section-desc">
+      Silêncio. Luz lateral rasante. O espaço que abraça —
+      para acordar devagar, sem ter que correr para lugar nenhum.
+    </p>
+  </div>
+
+  <div class="gal-intimo" id="gal-intimo">
+    <div class="gi gi-editorial" data-gallery="intimo" data-idx="0">
+      <img src="Render/intimo/freepik__fotografia-editorial-fotorrealista-de-uma-sute-mas__75491.jpg" alt="Suíte Master" loading="lazy">
+      <div class="gi-cap"><span>Suíte Master · Editorial</span></div>
+    </div>
+    <div class="gi gi-editorial" data-gallery="intimo" data-idx="1">
+      <img src="Render/intimo/freepik__fotografia-editorial-fotorrealista-de-um-corredor-__75492.jpg" alt="Corredor" loading="lazy">
+      <div class="gi-cap"><span>Corredor · Transição</span></div>
+    </div>
+    <div class="gi gi-editorial" data-gallery="intimo" data-idx="2">
+      <img src="Render/intimo/freepik__fotografia-editorial-fotorrealista-do-interior-de-__75493.jpg" alt="Interior" loading="lazy">
+      <div class="gi-cap"><span>Interior · Intimidade</span></div>
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="3">
+      <img src="Render/intimo/freepik__same-composition-and-geometry-do-not-alter-the-arc__75473.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="4">
+      <img src="Render/intimo/freepik__same-composition-and-geometry-do-not-alter-the-arc__75474.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="5">
+      <img src="Render/intimo/freepik__same-composition-and-geometry-do-not-alter-the-arc__75476.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi gi-wide" data-gallery="intimo" data-idx="6">
+      <img src="Render/intimo/freepik__gere-a-mesma-foto-__75458.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="7">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75459.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="8">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75460.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="9">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75464.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="10">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75485.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="11">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75486.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="12">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75487.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="13">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75488.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="14">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75489.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi gi-wide" data-gallery="intimo" data-idx="15">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75490.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="16">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75495.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="17">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75499.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="18">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem-__75500.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="19">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem__75457.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="20">
+      <img src="Render/intimo/freepik__gere-a-mesma-imagem__75494.png" alt="Íntimo" loading="lazy">
+    </div>
+    <div class="gi" data-gallery="intimo" data-idx="21">
+      <img src="Render/intimo/freepik__gere-um-close-da-poltrona-no-altere-a-geometria-da__75475.png" alt="Close Poltrona" loading="lazy">
+      <div class="gi-cap"><span>Close · Poltrona</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SCORE: MATCH ──────────────────────────────── -->
+<div class="score-div sd-video fi">
+  <div class="score-div-line"></div>
+  <div class="score-chip">
+    <span class="chip-label" style="color:rgba(143,170,40,0.85);">Match Point</span>
+    <span class="chip-point" style="color:rgba(143,170,40,0.9);">●</span>
+    <span class="chip-sub">O Filme</span>
+  </div>
+</div>
+
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer>
+
+  <!-- Logo do escritório em destaque -->
+  <div class="ft-bai-main">
+    <span class="ft-bai-label">Projeto desenvolvido por</span>
+    <img src="BRUNO-AGUIAR-HORIZONTAL---BRANCA.png"
+         alt="Bruno Aguiar Interiores"
+         style="width:280px;max-width:70vw;opacity:0.88;">
+  </div>
+
+  <!-- Quadra de tênis decorativa -->
+  <svg class="ft-court" width="180" height="28" viewBox="0 0 180 28" fill="none" aria-hidden="true">
+    <line x1="0"   y1="14" x2="180" y2="14" stroke="#c9a055" stroke-width="0.5"/>
+    <line x1="90"  y1="0"  x2="90"  y2="28" stroke="#c9a055" stroke-width="0.5"/>
+    <rect x="36"   y="2"   width="108" height="24" stroke="#c9a055" stroke-width="0.3"/>
+    <circle cx="90" cy="14" r="5" stroke="#4eb830" stroke-width="0.7"/>
+    <circle cx="90" cy="14" r="2" fill="#4eb830" opacity="0.5"/>
+  </svg>
+
+  <p class="ft-meta">Torres, RS · 2026 · Projeto de Interiores</p>
+  <p class="ft-match">Jogo · Set · Match</p>
+
+  <!-- L'ART + BAI lado a lado -->
+  <div class="ft-collab">
+    <div class="ft-collab-lart">
+      <img src="Render/logos.png" alt="L'ART Design Inc"
+           style="width:200px;max-width:38vw;filter:url('#lart-rm-black');">
+      <span class="lart-sub">Terrasse · Torres, RS</span>
+    </div>
+
+    <div class="ft-collab-sep"></div>
+
+    <div class="ft-collab-bai">
+      <img src="ÍCONE-BRANCO.png"
+           alt="Bruno Aguiar Interiores"
+           style="width:54px;max-width:12vw;opacity:0.82;">
+      <div class="bai-wordmark">
+        <span class="bai-name bai-name-sm">BRUNOAGUIAR</span>
+        <span class="bai-type">I N T E R I O R E S</span>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+<!-- ─── LIGHTBOX ──────────────────────────────────── -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Visualizar imagem">
+  <button id="lb-close">✕ Fechar</button>
+  <button class="lb-nav" id="lb-prev">← Anterior</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav" id="lb-next">Próximo →</button>
+  <div id="lb-count"></div>
+</div>
+
+<!-- ─── SCRIPT ────────────────────────────────────── -->
+<script>
+(function () {
+  'use strict';
+
+  /* Parallax hero */
+  const heroParallax = document.getElementById('hero-parallax');
+  window.addEventListener('scroll', () => {
+    if (heroParallax)
+      heroParallax.style.transform = `scale(1.05) translateY(${window.scrollY * 0.22}px)`;
+  }, { passive: true });
+
+  /* Nav scroll state */
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  }, { passive: true });
+
+  /* Active nav link via IntersectionObserver */
+  const navLinks = document.querySelectorAll('.nav-links a[data-section]');
+  const sectionIds = ['conceito', 'garden', 'social', 'intimo'];
+  const secObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.section === e.target.id));
+      }
+    });
+  }, { threshold: 0.3 });
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) secObs.observe(el);
+  });
+
+  /* Scroll fade-in */
+  const fiEls = document.querySelectorAll('.fi');
+  const fiObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('vis'); fiObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  fiEls.forEach(el => fiObs.observe(el));
+
+  /* Build gallery arrays */
+  const galleries = { garden: [], social: [], intimo: [] };
+  document.querySelectorAll('.gi[data-gallery]').forEach(el => {
+    const g = el.dataset.gallery, i = parseInt(el.dataset.idx, 10);
+    const img = el.querySelector('img');
+    if (img) galleries[g][i] = img.src;
+  });
+
+  /* Lightbox */
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbCount = document.getElementById('lb-count');
+  let cGal = null, cIdx = 0;
+
+  function openLb(gal, idx) {
+    cGal = gal; cIdx = idx;
+    updateLb();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function updateLb() {
+    const imgs = galleries[cGal];
+    lbImg.style.opacity = '0';
+    setTimeout(() => { lbImg.src = imgs[cIdx] || ''; lbImg.style.opacity = '1'; }, 140);
+    lbCount.textContent = `${cIdx + 1} / ${imgs.length}`;
+  }
+
+  document.querySelectorAll('.gi[data-gallery]').forEach(el => {
+    el.addEventListener('click', () => openLb(el.dataset.gallery, parseInt(el.dataset.idx, 10)));
+  });
+
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    cIdx = (cIdx - 1 + galleries[cGal].length) % galleries[cGal].length;
+    updateLb();
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    cIdx = (cIdx + 1) % galleries[cGal].length;
+    updateLb();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLb();
+    if (e.key === 'ArrowLeft')   document.getElementById('lb-prev').click();
+    if (e.key === 'ArrowRight')  document.getElementById('lb-next').click();
+  });
+
+  /* Touch swipe */
+  let tx = 0;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend',   e => {
+    const d = e.changedTouches[0].clientX - tx;
+    if (Math.abs(d) > 50) d < 0
+      ? document.getElementById('lb-next').click()
+      : document.getElementById('lb-prev').click();
+  });
+
+})();
+</script>
+</body>
+</html>
