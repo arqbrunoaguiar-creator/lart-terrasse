@@ -1,5 +1,7 @@
 # Video grande demais para GitHub (>100MB)
 Render/VIDEO RENDERIZADO.mp4
+Render/VIDEO RENDERIZADO .mp4
+*.mp4
 
 # Arquivos do sistema
 .claude/

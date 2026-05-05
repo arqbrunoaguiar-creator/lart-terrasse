@@ -268,66 +268,54 @@
       border: none;
     }
 
-    /* Thumbnail player — fallback quando embed está bloqueado */
-    .yt-thumb {
+    /* Player de vídeo local */
+    .vi-player {
       position: relative;
       width: 100%;
       aspect-ratio: 16/9;
-      cursor: pointer;
-      display: block;
-      overflow: hidden;
       background: #000;
+      overflow: hidden;
     }
-    .yt-thumb img {
+    .vi-player video {
       width: 100%; height: 100%;
-      object-fit: cover; display: block;
-      transition: transform .8s cubic-bezier(0.25,0.46,0.45,0.94),
-                  filter .5s ease;
-      filter: brightness(0.75) saturate(0.8);
+      display: block;
+      object-fit: cover;
     }
-    .yt-thumb:hover img {
-      transform: scale(1.03);
-      filter: brightness(0.6) saturate(0.7);
-    }
-    /* Vignette */
-    .yt-thumb::before {
-      content: '';
-      position: absolute; inset: 0; z-index: 1;
-      background: radial-gradient(ellipse at center,
-        transparent 30%, rgba(8,6,4,0.55) 100%);
-    }
-    /* Play button — glass circle */
-    .yt-play {
+    /* Overlay de play custom — some ao clicar */
+    .vi-overlay {
       position: absolute; inset: 0; z-index: 2;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 20px;
+      background: radial-gradient(ellipse at center,
+        rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.55) 100%);
+      cursor: pointer;
+      transition: opacity .4s;
     }
-    .yt-play-btn {
-      width: 80px; height: 80px; border-radius: 50%;
+    .vi-overlay.hidden { opacity: 0; pointer-events: none; }
+    .vi-play-btn {
+      width: 88px; height: 88px; border-radius: 50%;
       background: rgba(255,255,255,0.10);
-      backdrop-filter: blur(16px) saturate(1.4);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255,255,255,0.25);
       display: flex; align-items: center; justify-content: center;
       transition: background .3s, transform .3s, box-shadow .3s;
-      box-shadow: 0 4px 32px rgba(0,0,0,0.3),
+      box-shadow: 0 4px 40px rgba(0,0,0,0.4),
                   inset 0 1px 0 rgba(255,255,255,0.15);
     }
-    .yt-thumb:hover .yt-play-btn {
-      background: rgba(201,160,85,0.22);
-      border-color: rgba(201,160,85,0.5);
-      transform: scale(1.08);
-      box-shadow: 0 8px 48px rgba(201,160,85,0.2),
-                  inset 0 1px 0 rgba(255,255,255,0.2);
+    .vi-overlay:hover .vi-play-btn {
+      background: rgba(201,160,85,0.25);
+      border-color: rgba(201,160,85,0.55);
+      transform: scale(1.1);
+      box-shadow: 0 8px 56px rgba(201,160,85,0.25);
     }
-    /* Triangle play icon */
-    .yt-play-btn svg { margin-left: 5px; }
-    .yt-play-label {
+    .vi-play-btn svg { margin-left: 6px; }
+    .vi-play-label {
       font-size: 9px; font-weight: 300; letter-spacing: 0.5em;
-      color: rgba(255,255,255,0.5); text-transform: uppercase;
+      color: rgba(255,255,255,0.55); text-transform: uppercase;
       transition: color .3s;
     }
-    .yt-thumb:hover .yt-play-label { color: var(--gold); }
+    .vi-overlay:hover .vi-play-label { color: var(--gold); }
 
     .vi-quote {
       text-align: center;
@@ -892,26 +880,26 @@
     <span>L'ART · Terrasse · Vivre Ici · Torres, RS · 2026</span>
   </div>
   <div class="vi-embed fi fi-d1">
-    <a class="yt-thumb"
-       href="https://www.youtube.com/watch?v=aJMCvyl0jpU"
-       target="_blank"
-       rel="noopener"
-       aria-label="Assistir L'ART Terrasse · Vivre Ici no YouTube">
+    <div class="vi-player" id="vi-player">
 
-      <!-- Thumbnail HD do YouTube -->
-      <img src="https://img.youtube.com/vi/aJMCvyl0jpU/maxresdefault.jpg"
-           alt="L'ART Terrasse · Vivre Ici"
-           onerror="this.src='https://img.youtube.com/vi/aJMCvyl0jpU/hqdefault.jpg'">
+      <video id="vi-video"
+             preload="metadata"
+             poster="Render/Garden/freepik__cinematic-219-golden-hour-late-afternoon-light-sha__75472.png"
+             playsinline>
+        <source src="Render/VIDEO RENDERIZADO .mp4" type="video/mp4">
+      </video>
 
-      <div class="yt-play">
-        <div class="yt-play-btn">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <polygon points="6,3 21,12 6,21" fill="rgba(255,255,255,0.9)"/>
+      <!-- Overlay de play custom -->
+      <div class="vi-overlay" id="vi-overlay">
+        <div class="vi-play-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="6,3 21,12 6,21" fill="rgba(255,255,255,0.92)"/>
           </svg>
         </div>
-        <span class="yt-play-label">Assistir no YouTube</span>
+        <span class="vi-play-label">Assistir o Filme</span>
       </div>
-    </a>
+
+    </div>
   </div>
   <div class="vi-quote fi fi-d2">
     <p>"Corri o mundo inteiro. Mas o melhor lugar que eu já cheguei…<br><em>foi aqui.</em>"</p>
@@ -1323,6 +1311,24 @@
     if (heroParallax)
       heroParallax.style.transform = `scale(1.05) translateY(${window.scrollY * 0.22}px)`;
   }, { passive: true });
+
+  /* Player de vídeo local — overlay de play */
+  const viVideo   = document.getElementById('vi-video');
+  const viOverlay = document.getElementById('vi-overlay');
+  if (viVideo && viOverlay) {
+    viOverlay.addEventListener('click', () => {
+      viOverlay.classList.add('hidden');
+      viVideo.controls = true;
+      viVideo.play();
+    });
+    viVideo.addEventListener('pause', () => {
+      viOverlay.classList.remove('hidden');
+    });
+    viVideo.addEventListener('ended', () => {
+      viOverlay.classList.remove('hidden');
+      viVideo.controls = false;
+    });
+  }
 
   /* Nav scroll state */
   const nav = document.getElementById('main-nav');
